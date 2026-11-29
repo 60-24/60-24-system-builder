@@ -22,3 +22,11 @@ Bootstrap foundation only. Passing local tests does not imply production readine
 
 ## Design principle
 Human intent → validated specification → deterministic plan → controlled file generation → verifiable evidence.
+
+## Collaboration standard
+All AI models, agents, human contributors, reviewers and automation follow the shared, vendor-neutral standard:
+- [AI Collaboration & Engineering Standard](docs/AI_COLLABORATION_STANDARD.md)
+- [Agent Cycle v0.2](docs/AGENT_CYCLE_V0_1.md)
+- [Agent operating rules](../AGENTS.md)
+
+The standard governs task comprehension, bounded execution, engineering quality, evidence, review and approval gates. It does not grant agents runtime capabilities or permissions.
