@@ -10,8 +10,14 @@ from typing import Any
 def _safe_relative_path(value: str) -> PurePosixPath:
     if not isinstance(value, str) or not value.strip():
         raise ValueError("file path must be a non-empty string")
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise ValueError("file path must be valid UTF-8 text") from exc
+    if "\x00" in value:
+        raise ValueError("file path must not contain NUL")
     path = PurePosixPath(value)
-    if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
+    if not path.parts or path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise ValueError(f"unsafe relative path: {value!r}")
     if "\\" in value or ":" in path.parts[0]:
         raise ValueError(f"unsafe relative path: {value!r}")
@@ -28,8 +34,8 @@ def load_intent(path: Path) -> dict[str, Any]:
 
 
 def build_plan(intent: dict[str, Any]) -> list[dict[str, str]]:
-    if not isinstance(intent, dict) or intent.get("version") != 1:
-        raise ValueError("intent version must be 1")
+    if not isinstance(intent, dict) or type(intent.get("version")) is not int or intent["version"] != 1:
+        raise ValueError("intent version must be the integer 1")
     files = intent.get("files")
     if not isinstance(files, list) or not files:
         raise ValueError("intent must contain a non-empty files list")
@@ -45,6 +51,10 @@ def build_plan(intent: dict[str, Any]) -> list[dict[str, str]]:
             raise ValueError("each file requires string path and content")
 
         safe_path = _safe_relative_path(item["path"]).as_posix()
+        try:
+            item["content"].encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise ValueError(f"file content must be valid UTF-8 text: {safe_path}") from exc
         if safe_path in seen or safe_path == "manifest.json":
             raise ValueError(f"duplicate or reserved output path: {safe_path}")
         seen.add(safe_path)

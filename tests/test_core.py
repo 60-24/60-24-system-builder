@@ -112,5 +112,53 @@ class BuilderCoreTests(unittest.TestCase):
 
 
 
+    def test_build_plan_rejects_dot_only_paths(self):
+        for path in (".", "./"):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    build_plan(self.make_intent([{"path": path, "content": "x"}]))
+
+    def test_build_plan_requires_integer_version_not_bool_or_float(self):
+        for version in (True, 1.0):
+            with self.subTest(version=version):
+                intent = self.make_intent()
+                intent["version"] = version
+                with self.assertRaises(ValueError):
+                    build_plan(intent)
+
+    def test_build_plan_rejects_nul_in_path(self):
+        with self.assertRaises(ValueError):
+            build_plan(self.make_intent([{"path": "bad\x00name.txt", "content": "x"}]))
+
+    def test_build_plan_rejects_non_utf8_encodable_content(self):
+        with self.assertRaises(ValueError):
+            build_plan(self.make_intent([{"path": "a.txt", "content": "\ud800"}]))
+
+    def test_generate_rejects_non_utf8_content_before_creating_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            intent = self.make_intent([{"path": "a.txt", "content": "\ud800"}])
+            with self.assertRaises(ValueError):
+                generate(intent, out)
+            self.assertFalse(out.exists())
+
+
+    def test_load_intent_rejects_nul_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "intent.json"
+            intent = self.make_intent([{"path": "bad\x00name.txt", "content": "x"}])
+            path.write_text(json.dumps(intent), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_intent(path)
+
+    def test_load_intent_rejects_non_utf8_encodable_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "intent.json"
+            intent = self.make_intent([{"path": "a.txt", "content": "\ud800"}])
+            path.write_text(json.dumps(intent), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_intent(path)
+
+
 if __name__ == "__main__":
     unittest.main()
