@@ -27,7 +27,7 @@ One model may perform multiple roles, but independent review should preferably b
 6. **GREEN:** run tests, lint/build/security checks applicable to the change.
 7. **EVIDENCE:** record commands, results, commit, diff and limitations. Never claim a test ran if it did not.
 8. **AUDIT:** review changed files, test coverage, risks and acceptance criteria.
-9. **STONE:** close only when acceptance criteria and evidence are satisfied; otherwise mark BLOCKED or INCOMPLETE.
+9. **STONE:** mark DONE only when the authorized acceptance criteria, required evidence and handoff are complete; otherwise retain the accurate non-terminal status.
 10. **NEXT:** select the next safe, dependency-ready task; avoid unbounded loops.
 
 ## Autonomy zones
@@ -63,12 +63,14 @@ Every delegated task should contain:
 
 Store durable project state in versioned repository artifacts, not only chat context. A closeout/handoff should include:
 
-- status (PASS, INCOMPLETE, BLOCKED, FAIL)
+- status: OPEN / IN PROGRESS / BLOCKED / IN REVIEW / VERIFIED / DONE
 - current commit and branch
 - completed work and changed files
 - exact verification commands/results
 - outstanding risks and dependencies
 - next recommended bounded task
+
+OPEN is not DONE. IN REVIEW is not VERIFIED. A commit or green CI alone does not establish DONE.
 
 ## Minimal reporting
 
@@ -76,14 +78,12 @@ Report only: **Status | Evidence | Risks/Blockers | Next step**. Use links/commi
 
 ## Adoption
 
-This protocol is a draft for System Builder. It does not automatically govern P2P. Adoption in another repository requires checking that repository's constitution, agent instructions and autonomy boundaries.
-
+This protocol is a draft for System Builder. It does not automatically govern P2P. Adoption in another repository requires checking that repository's Constitution, agent instructions and autonomy boundaries, and an explicit adoption decision.
 
 ## Evidence and verification standard (proposal)
 
-- Work states are `open`, `in review`, `verified`, `blocked`, and `done`. `open` or `in review` never imply completion. `done` requires acceptance criteria and evidence; `verified` describes checks independently confirmed.
-- Evidence records the exact commit SHA, CI run/link or local command, environment/runner, outcome, and limitations. Tests not rerun in a check must be explicitly identified as historical/reported evidence, not fresh verification.
-- Independent audits use a frozen commit SHA and report scope inspected, findings with file/line and reproducible evidence, unverified areas, and recommendation. Auditors should inspect artifacts rather than rely on summaries.
+- Record exact commit SHA, CI run/link or local command, environment/runner, outcome and limitations. Tests not rerun in a check must be identified as historical/reported evidence, not fresh verification.
+- Independent audits use a frozen commit SHA and report scope inspected, findings with file/line and reproducible evidence, unverified areas and recommendation. Auditors inspect artifacts rather than rely on summaries.
 - Where practical, track requirements in a compact matrix: requirement → test/check → evidence → risk → status. Avoid duplicating existing repository records.
 - Protocol/format compatibility should be protected by contract tests or equivalent deterministic fixtures. Changes must not silently alter wire-format behavior.
 - Test helpers and scripts must use isolated, bounded temporary paths and safe cleanup. Never use broad/destructive cleanup targets (for example, `$HOME`) or unchecked recursive deletion.
