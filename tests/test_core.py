@@ -143,6 +143,23 @@ class BuilderCoreTests(unittest.TestCase):
             self.assertFalse(out.exists())
 
 
+    def test_load_intent_rejects_nul_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "intent.json"
+            intent = self.make_intent([{"path": "bad\x00name.txt", "content": "x"}])
+            path.write_text(json.dumps(intent), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_intent(path)
+
+    def test_load_intent_rejects_non_utf8_encodable_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "intent.json"
+            intent = self.make_intent([{"path": "a.txt", "content": "\ud800"}])
+            path.write_text(json.dumps(intent), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_intent(path)
+
+
     def test_build_plan_rejects_windows_reserved_device_names(self):
         for path in ("CON", "con.txt", "PRN", "AUX", "NUL", "COM1.log", "LPT9.txt"):
             with self.subTest(path=path):
