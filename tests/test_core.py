@@ -88,10 +88,6 @@ class BuilderCoreTests(unittest.TestCase):
                 generate(intent, out)
             self.assertFalse(out.exists())
 
-
-if __name__ == "__main__":
-    unittest.main()
-
     def test_generate_rejects_file_directory_prefix_collision_before_writing(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"
@@ -114,3 +110,7 @@ if __name__ == "__main__":
             self.assertFalse(outside.exists())
             self.assertTrue((out / "manifest.json").is_symlink())
 
+
+
+if __name__ == "__main__":
+    unittest.main()
