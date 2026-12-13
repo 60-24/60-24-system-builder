@@ -43,7 +43,7 @@ Separate the outcome from the proposed method; use the least complex safe method
 - Do not claim that a test passed unless it actually ran; report exact commands, environment and result.
 
 ## 5. Roles and collaboration
-- **Coordinator:** prioritizes, decomposes, routes, resolves evidence conflicts and controls gates.
+- **Coordinator:** prioritizes, decomposes, routes and resolves evidence conflicts; an agent acting as Coordinator cannot authorize protected actions.
 - **Implementer:** performs scoped work and submits PR; no self-merge.
 - **Independent auditor:** read-only review of a frozen SHA, ideally different from implementer.
 - **Verifier:** reproduces acceptance and critical evidence; clearly distinguishes reproduction from report inspection.
@@ -64,9 +64,17 @@ Review the actual diff and exact SHA—not only the summary.
 - Is the change small enough to maintain?
 
 ## 7. Evidence and status
-Use the work-status definitions in the repository's `AGENTS.md`: **OPEN**, **IN PROGRESS**, **BLOCKED**, **IN REVIEW**, **VERIFIED**, **DONE**. In particular, OPEN is not DONE and IN REVIEW is not VERIFIED.
+WorkItem status vocabulary (defined here once):
+- **OPEN:** accepted/recorded; work has not started.
+- **IN PROGRESS:** work has started and is active.
+- **BLOCKED:** work cannot safely proceed; blocker and required decision are recorded.
+- **IN REVIEW:** implementation is submitted and awaiting review or acceptance.
+- **VERIFIED:** acceptance checks passed and verification scope/evidence are recorded.
+- **DONE:** authorized outcome is accepted, required verification is complete, and handoff is recorded.
 
-Evidence levels **E0–E4** are defined once in [Agent Cycle](AGENT_CYCLE_V0_1.md). Apply the strongest level actually supported by the evidence; do not treat an evidence level as a substitute for risk assessment.
+OPEN is not DONE. IN REVIEW is not VERIFIED. A green CI badge alone does not establish DONE. Decision lifecycle values are separate and are defined in the project ontology.
+
+Evidence levels **E0–E4** are defined once in [Agent Cycle](AGENT_CYCLE.md). Apply the strongest level actually supported by the evidence; do not treat an evidence level as a substitute for risk assessment.
 
 Every handoff identifies: Issue/PR, baseline and commit SHA, changed files, commands/results, CI link/status, evidence level/source, independent review, limitations, deviations and next action. Do not equate local tests with CI, CI with independent review, or any of these with operational validation.
 
@@ -75,7 +83,7 @@ Every handoff identifies: Issue/PR, baseline and commit SHA, changed files, comm
 - **YELLOW:** architectural/API/protocol/data-model/dependency or cross-layer changes; proposal and explicit approval first.
 - **RED:** constitution, trust, identity, governance or fundamental security policy; human decision.
 - **BLACK:** contradiction, unsafe/destructive action, secret exposure, unknown critical state; stop.
-Explicit approval required for merge, release/deploy, permissions/secrets, destructive or irreversible actions, broad scope changes, spawning additional agents and autonomous execution workflows. Least privilege; never bypass protections.
+Protected actions require explicit approval from an authorized human, recorded in the relevant Issue/PR. This includes merge, release/deploy, permissions/secrets, destructive or irreversible actions, workflow/automation changes, broad scope changes, launching additional agents and autonomous execution workflows. A Coordinator agent may prepare a recommendation but cannot grant this approval. Least privilege; never bypass protections.
 
 ## 9. Stop, escalate and learn
 Stop and report evidence if: acceptance is unclear, baseline materially changes, invariants conflict, a critical defect/security issue appears, required access is missing, or scope expands. Report the smallest decision needed and options only when options genuinely exist.
