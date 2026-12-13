@@ -22,8 +22,16 @@
 
 ## B. Agent completion report (executor fills)
 
-### Status
-PASS / INCOMPLETE / BLOCKED / FAIL. Status must be supported by evidence.
+### Work status
+Choose exactly one:
+- OPEN — recorded/accepted; work has not started.
+- IN PROGRESS — work has started and is active.
+- BLOCKED — work cannot safely proceed; blocker and required decision are recorded.
+- IN REVIEW — implementation is submitted and awaiting review or acceptance.
+- VERIFIED — acceptance checks passed and verification scope/evidence is recorded.
+- DONE — authorized outcome accepted, required verification complete, and handoff recorded.
+
+OPEN is not DONE. IN REVIEW is not VERIFIED. A commit or green CI alone does not establish DONE.
 
 ### Scope and baseline
 - Task ID:
@@ -79,12 +87,11 @@ Reviewer must inspect the artifacts and diff; an executor's narrative alone is n
 - A PASS is not a security certification or production-readiness claim.
 - No persistent background activity may be claimed unless a running and observable automation exists.
 
-
 ## E. Evidence matrix (when useful)
 
 | Requirement | Test/check | Evidence (SHA/run/command) | Risk/limitation | Status |
 |---|---|---|---|---|
-| | | | | open / in review / verified / blocked / done |
+| | | | | OPEN / IN PROGRESS / BLOCKED / IN REVIEW / VERIFIED / DONE |
 
 Use only rows relevant to the task; do not duplicate established test reports.
 
