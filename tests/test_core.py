@@ -128,11 +128,11 @@ class BuilderCoreTests(unittest.TestCase):
 
     def test_build_plan_rejects_nul_in_path(self):
         with self.assertRaises(ValueError):
-            build_plan(self.make_intent([{"path": "bad\\x00name.txt", "content": "x"}]))
+            build_plan(self.make_intent([{"path": "bad\x00name.txt", "content": "x"}]))
 
     def test_build_plan_rejects_non_utf8_encodable_content(self):
         with self.assertRaises(ValueError):
-            build_plan(self.make_intent([{"path": "a.txt", "content": "\\ud800"}]))
+            build_plan(self.make_intent([{"path": "a.txt", "content": "\ud800"}]))
 
     def test_generate_rejects_non_utf8_content_before_creating_output(self):
         with tempfile.TemporaryDirectory() as tmp:
