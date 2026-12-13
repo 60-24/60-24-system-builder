@@ -51,8 +51,15 @@ An Issue can narrow autonomy but cannot grant authority beyond repository policy
 8. Report exact evidence and remaining work. Do not claim completion merely because code was committed.
 
 ## Evidence and status
-Use only: **OPEN**, **IN PROGRESS**, **BLOCKED**, **IN REVIEW**, **VERIFIED**, **CLOSED**.
-- **VERIFIED** requires acceptance checks plus independent or clearly described verification. A green badge or implementer's assertion alone is insufficient.
+Use only these work statuses:
+- **OPEN:** accepted/recorded, work has not started.
+- **IN PROGRESS:** work has started and is active.
+- **BLOCKED:** work cannot safely proceed; blocker and required decision are recorded.
+- **IN REVIEW:** implementation is submitted and awaiting review or acceptance.
+- **VERIFIED:** acceptance checks have passed and the verification scope/evidence is recorded.
+- **DONE:** the authorized outcome is accepted, required verification is complete, and handoff is recorded.
+
+**OPEN is not DONE. IN REVIEW is not VERIFIED. A green CI badge alone does not establish DONE.**
 - Attribute evidence: implementer-reported local test, independently reproduced local test, CI for exact SHA, static review, mutation test, device/network test.
 - Record command, environment, exact SHA, result and limitations. Distinguish not run from failed.
 - For audits, cite frozen SHA and file/line; state severity, impact, reproduction and confidence.
@@ -63,6 +70,9 @@ Stop when requirements conflict, scope is unclear, baseline changes materially, 
 
 ## Protected actions
 No merge, release, deploy, permission/secret change, destructive or irreversible action, broad credential grant, or additional agent launch without explicit authorization. No self-approval or merging one's own work.
+
+## Project boundary
+This repository's standard governs System Builder. It does not automatically govern P2P 60-24 or override another project's Constitution, approved decisions, or repository-specific instructions. Reuse in another repository requires explicit adoption under that repository's authority hierarchy.
 
 ## Minimal handoff
 **Goal/outcome; Issue/PR; baseline and commit SHA; scope/files; actual commands/results; CI for exact SHA; independent review; limitations/risks; deviations; next decision.**
