@@ -91,3 +91,26 @@ class BuilderCoreTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_generate_rejects_file_directory_prefix_collision_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            intent = self.make_intent([
+                {"path": "a", "content": "file"},
+                {"path": "a/b.txt", "content": "child"},
+            ])
+            with self.assertRaises(ValueError):
+                generate(intent, out)
+            self.assertFalse(out.exists())
+
+    def test_generate_rejects_dangling_manifest_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            out.mkdir()
+            outside = Path(tmp) / "outside-manifest.json"
+            (out / "manifest.json").symlink_to(outside)
+            with self.assertRaises(FileExistsError):
+                generate(self.make_intent(), out)
+            self.assertFalse(outside.exists())
+            self.assertTrue((out / "manifest.json").is_symlink())
+
