@@ -143,5 +143,32 @@ class BuilderCoreTests(unittest.TestCase):
             self.assertFalse(out.exists())
 
 
+    def test_build_plan_rejects_windows_reserved_device_names(self):
+        for path in ("CON", "con.txt", "PRN", "AUX", "NUL", "COM1.log", "LPT9.txt"):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    build_plan(self.make_intent([{"path": path, "content": "x"}]))
+
+    def test_build_plan_rejects_windows_invalid_characters_and_trailing_dot_or_space(self):
+        for path in ("dir/bad:name.txt", "dir/bad?.txt", "trailing./file.txt", "trailing /file.txt"):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    build_plan(self.make_intent([{"path": path, "content": "x"}]))
+
+    def test_build_plan_rejects_manifest_alias_case_insensitively(self):
+        for path in ("Manifest.json", "MANIFEST.JSON"):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    build_plan(self.make_intent([{"path": path, "content": "x"}]))
+
+    def test_build_plan_rejects_case_insensitive_duplicate_paths(self):
+        intent = self.make_intent([
+            {"path": "A.txt", "content": "first"},
+            {"path": "a.TXT", "content": "second"},
+        ])
+        with self.assertRaises(ValueError):
+            build_plan(intent)
+
+
 if __name__ == "__main__":
     unittest.main()
