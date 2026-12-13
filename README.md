@@ -2,6 +2,10 @@
 
 Minimal, deterministic project-generation foundation.
 
+## Start here
+- [Project knowledge](docs/knowledge/README.md) — project scope, lessons, ontology and work protocol.
+- [Contributor/AI instructions](AGENTS.md) — canonical repository entrypoint.
+
 ## Requirements
 - Python 3.11+
 - Runtime uses only the Python standard library.
@@ -22,3 +26,11 @@ Bootstrap foundation only. Passing local tests does not imply production readine
 
 ## Design principle
 Human intent → validated specification → deterministic plan → controlled file generation → verifiable evidence.
+
+## Collaboration standard
+All contributors, agents, reviewers and automation working in this repository follow its vendor-neutral standard:
+- [AI Collaboration & Engineering Standard](docs/AI_COLLABORATION_STANDARD.md)
+- [Agent Cycle v0.2](docs/AGENT_CYCLE.md)
+- [Agent operating rules](AGENTS.md)
+
+The standard governs task comprehension, bounded execution, engineering quality, evidence, review and approval gates. It does not grant agents runtime capabilities or permissions.
