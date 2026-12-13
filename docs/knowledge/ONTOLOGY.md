@@ -27,7 +27,7 @@ This describes project knowledge, not the ontology of a generated target system.
 | Session | Work period and handoff | ID, outcome, next step |
 
 ## Relations
-BuilderProject BUILDS_FOR TargetProject; HumanIntent VALIDATED_AS Specification; Specification PRODUCES BuildPlan; BuildPlan EXECUTED_BY Generator; Generator CREATES GeneratedArtifact; Manifest RECORDS_HASH GeneratedArtifact; Contract VERIFIED_BY Test; Test PRODUCES Evidence; Decision AUTHORIZES Contract/WorkItem/Capability; WorkItem CHANGES Component/Contract; Lesson PREVENTS Risk; AgentRole OWNS WorkItem; Session RECORDS Decision/WorkItem/Evidence.
+BuilderProject BUILDS_FOR TargetProject (a build-target relationship only; it grants no ownership, governance or decision authority over the TargetProject); HumanIntent VALIDATED_AS Specification; Specification PRODUCES BuildPlan; BuildPlan EXECUTED_BY Generator; Generator CREATES GeneratedArtifact; Manifest RECORDS_HASH GeneratedArtifact; Contract VERIFIED_BY Test; Test PRODUCES Evidence; Decision AUTHORIZES Contract/WorkItem/Capability; WorkItem CHANGES Component/Contract; Lesson PREVENTS Risk; AgentRole OWNS WorkItem; Session RECORDS Decision/WorkItem/Evidence.
 
 Relations must be explicit and sourceable; folder proximity is not semantic relation.
 
@@ -35,15 +35,7 @@ Relations must be explicit and sourceable; folder proximity is not semantic rela
 
 Status values are scoped by entity type; do not treat every value as one interchangeable task status.
 
-**WorkItem lifecycle** (shared operational statuses):
-- OPEN
-- IN PROGRESS
-- BLOCKED
-- IN REVIEW
-- VERIFIED
-- DONE
-
-OPEN is not DONE. IN REVIEW is not VERIFIED. DONE requires authorized acceptance, verification evidence and handoff.
+**WorkItem lifecycle:** WorkItem.status uses the six operational statuses defined in the repository's [AI Collaboration Standard](../AI_COLLABORATION_STANDARD.md). Do not redefine those values here. OPEN is not DONE; IN REVIEW is not VERIFIED. DONE requires authorized acceptance, verification evidence and handoff.
 
 **Decision / knowledge lifecycle**:
 - PROPOSED
