@@ -46,6 +46,48 @@ class BuilderCoreTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 generate(self.make_intent(), out)
 
+    def test_build_plan_rejects_non_object_entry(self):
+        with self.assertRaisesRegex(ValueError, "each file requires string path and content"):
+            build_plan(self.make_intent(["not-an-object"]))
+
+    def test_build_plan_rejects_non_string_path(self):
+        with self.assertRaisesRegex(ValueError, "each file requires string path and content"):
+            build_plan(self.make_intent([{"path": 123, "content": "x"}]))
+
+    def test_build_plan_rejects_non_string_content(self):
+        with self.assertRaisesRegex(ValueError, "each file requires string path and content"):
+            build_plan(self.make_intent([{"path": "a.txt", "content": 123}]))
+
+    def test_build_plan_rejects_duplicate_paths(self):
+        with self.assertRaisesRegex(ValueError, "duplicate or reserved output path"):
+            build_plan(self.make_intent([
+                {"path": "a.txt", "content": "first"},
+                {"path": "a.txt", "content": "second"},
+            ]))
+
+    def test_build_plan_rejects_reserved_manifest_path(self):
+        with self.assertRaisesRegex(ValueError, "duplicate or reserved output path"):
+            build_plan(self.make_intent([{"path": "manifest.json", "content": "user data"}]))
+
+    def test_generate_rejects_duplicate_paths_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            intent = self.make_intent([
+                {"path": "same.txt", "content": "first"},
+                {"path": "same.txt", "content": "second"},
+            ])
+            with self.assertRaises(ValueError):
+                generate(intent, out)
+            self.assertFalse(out.exists())
+
+    def test_generate_rejects_reserved_manifest_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            intent = self.make_intent([{"path": "manifest.json", "content": "user data"}])
+            with self.assertRaises(ValueError):
+                generate(intent, out)
+            self.assertFalse(out.exists())
+
 
 if __name__ == "__main__":
     unittest.main()
