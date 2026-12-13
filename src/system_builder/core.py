@@ -14,7 +14,7 @@ def _safe_relative_path(value: str) -> PurePosixPath:
         value.encode("utf-8")
     except UnicodeEncodeError as exc:
         raise ValueError("file path must be valid UTF-8 text") from exc
-    if "\\x00" in value:
+    if "\x00" in value:
         raise ValueError("file path must not contain NUL")
     path = PurePosixPath(value)
     if not path.parts or path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
