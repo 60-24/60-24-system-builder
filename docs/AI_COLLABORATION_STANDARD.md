@@ -1,6 +1,6 @@
 # AI Collaboration & Engineering Standard
 
-**Applies to:** every contributor, LLM, coding agent, auditor, verifier, automation and human working in this repository or a project governed by this standard. Tool/vendor-neutral.
+**Applies to:** every contributor, LLM, coding agent, auditor, verifier, automation and human working in the System Builder repository. Tool/vendor-neutral. Reuse by another project requires explicit adoption under that project's authority hierarchy; this document does not automatically govern P2P 60-24.
 
 ## 1. Shared goal and governing principles
 - Deliver useful, maintainable outcomes aligned to the project goal—not merely satisfy a task checklist.
@@ -64,14 +64,9 @@ Review the actual diff and exact SHA—not only the summary.
 - Is the change small enough to maintain?
 
 ## 7. Evidence and status
-Statuses: **OPEN**, **IN PROGRESS**, **BLOCKED**, **IN REVIEW**, **VERIFIED**, **CLOSED**.
+Use the work-status definitions in the repository's `AGENTS.md`: **OPEN**, **IN PROGRESS**, **BLOCKED**, **IN REVIEW**, **VERIFIED**, **DONE**. In particular, OPEN is not DONE and IN REVIEW is not VERIFIED.
 
-Evidence levels (not a substitute for risk assessment):
-- **E0 — Assertion:** claim in report.
-- **E1 — Artifact:** commit, diff, log, test artifact or CI link exists.
-- **E2 — Reproduced:** another actor reruns relevant check against exact SHA.
-- **E3 — Integrated:** required CI and acceptance checks pass for current PR head.
-- **E4 — Operational:** required device, platform, network or real-world validation.
+Evidence levels **E0–E4** are defined once in [Agent Cycle](AGENT_CYCLE_V0_1.md). Apply the strongest level actually supported by the evidence; do not treat an evidence level as a substitute for risk assessment.
 
 Every handoff identifies: Issue/PR, baseline and commit SHA, changed files, commands/results, CI link/status, evidence level/source, independent review, limitations, deviations and next action. Do not equate local tests with CI, CI with independent review, or any of these with operational validation.
 
