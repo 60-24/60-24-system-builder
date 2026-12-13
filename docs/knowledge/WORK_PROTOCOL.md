@@ -15,7 +15,7 @@
 ## Small Work Contract
 Every non-trivial task records one owner, one observable goal, source, branch/base SHA, allowed/forbidden paths, inputs/outputs/invariants/errors, tests, commands/environment, evidence and handoff.
 
-~~~yaml
+```yaml
 work_packet:
   id: SB-XXX
   owner: human-or-agent
@@ -28,7 +28,7 @@ work_packet:
   verification: {command: "...", expected: "..."}
   evidence: []
   stop_if: [scope-expands, authority-unclear, unsafe-side-effect]
-~~~
+```
 
 ## Execution
 INSPECT → UNDERSTAND → GAP → RED → IMPLEMENT → GREEN → EVIDENCE → STONE.
@@ -43,6 +43,17 @@ Never merge, push to main, rewrite history or change workflows without explicit 
 
 ## Collaboration and reporting
 One task has one owner. Parallel work requires disjoint files/contracts. Share one packet, vocabulary and evidence format. Conflicts go to the human.
-Report OPEN / IN_REVIEW / VERIFIED / BLOCKED / DONE; changed paths; commit/PR; exact tests/commands; environment; results; missing evidence; risks; next owner. Local pass is not CI. Unit tests are not production proof.
+
+Use these work statuses consistently in packets, Issues and handoffs:
+- **OPEN:** accepted/recorded; work has not started.
+- **IN PROGRESS:** work has started and is active.
+- **BLOCKED:** work cannot safely proceed; blocker and required decision are recorded.
+- **IN REVIEW:** implementation is submitted and awaiting review or acceptance.
+- **VERIFIED:** acceptance checks passed and verification scope/evidence is recorded.
+- **DONE:** authorized outcome accepted, required verification complete, and handoff recorded.
+
+OPEN is not DONE. IN REVIEW is not VERIFIED. A commit or green CI alone does not establish DONE.
+
+Report changed paths; commit/PR; exact tests/commands; environment; results; missing evidence; risks; next owner. Local pass is not CI. Unit tests are not production proof.
 
 Update LESSONS_LEARNED.md only after evidence review; improve the smallest preventive instruction, contract, test or schema.
