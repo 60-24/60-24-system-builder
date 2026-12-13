@@ -137,7 +137,7 @@ class BuilderCoreTests(unittest.TestCase):
     def test_generate_rejects_non_utf8_content_before_creating_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"
-            intent = self.make_intent([{"path": "a.txt", "content": "\\ud800"}])
+            intent = self.make_intent([{"path": "a.txt", "content": "\ud800"}])
             with self.assertRaises(ValueError):
                 generate(intent, out)
             self.assertFalse(out.exists())
