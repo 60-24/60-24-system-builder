@@ -50,6 +50,16 @@ def build_plan(intent: dict[str, Any]) -> list[dict[str, str]]:
         seen.add(safe_path)
         plan.append({"path": safe_path, "content": item["content"]})
 
+    # A planned file cannot also be a parent directory of another output.
+    for output_path in seen:
+        parent = PurePosixPath(output_path).parent
+        while parent != PurePosixPath("."):
+            if parent.as_posix() in seen:
+                raise ValueError(
+                    f"file/directory path collision: {parent.as_posix()} and {output_path}"
+                )
+            parent = parent.parent
+
     return sorted(plan, key=lambda item: item["path"])
 
 
@@ -65,7 +75,9 @@ def generate(intent: dict[str, Any], output_dir: Path) -> dict[str, Any]:
             raise FileExistsError(f"refusing to overwrite: {item['path']}")
         manifest_files.append({"path": item["path"], "sha256": hashlib.sha256(item["content"].encode("utf-8")).hexdigest()})
     manifest_path = root / "manifest.json"
-    if manifest_path.exists():
+    # exists() follows symlinks and returns False for a dangling symlink.
+    # Treat any manifest path entry, including a dangling symlink, as occupied.
+    if manifest_path.exists() or manifest_path.is_symlink():
         raise FileExistsError("refusing to overwrite manifest.json")
     # Validate every target before writing any output.
     for item in plan:
