@@ -32,7 +32,27 @@ BuilderProject BUILDS_FOR TargetProject; HumanIntent VALIDATED_AS Specification;
 Relations must be explicit and sourceable; folder proximity is not semantic relation.
 
 ## Status vocabulary
-PROPOSED, APPROVED, OPEN, IN_PROGRESS, IN_REVIEW, VERIFIED, BLOCKED, REJECTED, DEFERRED, SUPERSEDED, DONE. APPROVED requires human authority; VERIFIED requires evidence; DONE requires verification and handoff. Unknown is UNKNOWN, never inferred.
+
+Status values are scoped by entity type; do not treat every value as one interchangeable task status.
+
+**WorkItem lifecycle** (shared operational statuses):
+- OPEN
+- IN PROGRESS
+- BLOCKED
+- IN REVIEW
+- VERIFIED
+- DONE
+
+OPEN is not DONE. IN REVIEW is not VERIFIED. DONE requires authorized acceptance, verification evidence and handoff.
+
+**Decision / knowledge lifecycle**:
+- PROPOSED
+- APPROVED
+- REJECTED
+- DEFERRED
+- SUPERSEDED
+
+APPROVED requires human authority. UNKNOWN means the state is not established and must never be inferred. VERIFIED describes evidence quality, not approval authority; DONE describes completion of a WorkItem, not approval of a Decision.
 
 ## Machine-readable record
 ~~~yaml
