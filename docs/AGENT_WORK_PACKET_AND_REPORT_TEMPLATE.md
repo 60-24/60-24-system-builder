@@ -1,40 +1,31 @@
-# Agent Work Packet and Report Template
+# Agent Work Packet and Evidence Report Template
 
-**Purpose:** Standardize task delegation, evidence, and handoffs across AI agents.
+**Purpose:** Reusable task/report template for System Builder. Normative roles, autonomy zones, work statuses, approval gates and execution cycle are defined once in the repository's [AI Collaboration Standard](AI_COLLABORATION_STANDARD.md) and [Agent Cycle](AGENT_CYCLE.md). The machine-readable work contract is defined in [Work Protocol](knowledge/WORK_PROTOCOL.md).
 
 ## A. Task packet (coordinator fills before delegation)
 
-- **Task ID:** unique identifier
+- **Task ID / Issue:**
 - **Project / repository:**
+- **Parent goal / intended outcome:**
 - **Base branch / exact SHA:**
-- **Assigned role:** Executor / Reviewer / Researcher / Test Engineer
-- **Objective:** one bounded outcome
-- **Scope:** files, components, or behavior included
-- **Out of scope:**
-- **Autonomy zone:** GREEN / YELLOW / RED / BLACK
+- **Assigned owner and role:**
+- **Objective:** one bounded observable result
+- **Allowed paths/actions:**
+- **Forbidden paths/actions:**
+- **Autonomy zone:** as defined by AI Collaboration Standard
 - **Acceptance criteria:** observable, testable statements
 - **Required evidence:** commands, test cases, artifacts, CI link
-- **Iteration / time / resource limit:**
-- **Allowed actions:**
-- **Prohibited actions:** merge, default-branch changes, deployment, permission/secrets changes, destructive actions, etc.
-- **Stop conditions:** conflict, unclear requirement, unsafe action, repeated failure, or missing permission
+- **Dependencies:**
+- **Stop conditions:**
 - **Expected output:** PR, report, test artifact, or proposal
 
 ## B. Agent completion report (executor fills)
 
 ### Work status
-Choose exactly one:
-- OPEN — recorded/accepted; work has not started.
-- IN PROGRESS — work has started and is active.
-- BLOCKED — work cannot safely proceed; blocker and required decision are recorded.
-- IN REVIEW — implementation is submitted and awaiting review or acceptance.
-- VERIFIED — acceptance checks passed and verification scope/evidence is recorded.
-- DONE — authorized outcome accepted, required verification complete, and handoff recorded.
-
-OPEN is not DONE. IN REVIEW is not VERIFIED. A commit or green CI alone does not establish DONE.
+Choose one WorkItem status from the AI Collaboration Standard. Do not redefine status values in task reports.
 
 ### Scope and baseline
-- Task ID:
+- Task ID / Issue:
 - Repository:
 - Branch:
 - Base SHA:
@@ -49,10 +40,11 @@ OPEN is not DONE. IN REVIEW is not VERIFIED. A commit or green CI alone does not
 For every check, report:
 - Exact command or CI link:
 - Environment / runner:
+- Exact tested SHA:
 - Result:
 - Test count and failures, if applicable:
 
-Do not claim execution for checks not actually run. Distinguish local evidence from CI evidence.
+Do not claim execution for checks not actually run. Distinguish local evidence from CI evidence and reported evidence from independently reproduced evidence.
 
 ### Findings and unresolved items
 - Verified facts:
@@ -74,24 +66,17 @@ One bounded, dependency-aware recommendation. Do not silently expand scope.
 - Residual risk:
 - Recommendation: READY FOR HUMAN DECISION / CHANGES REQUIRED / BLOCKED
 
-Reviewer must inspect the artifacts and diff; an executor's narrative alone is not evidence.
+Reviewer must inspect artifacts and diff; an executor's narrative alone is not evidence. The reviewer should be independent of the implementer.
 
-## D. Evidence and decision rules
+## D. Authority reference
 
-- Repository artifacts and verified CI results outrank chat statements.
-- No agent may merge or modify the default branch.
-- GREEN tasks permit bounded, reversible work on isolated branches and draft PRs.
-- YELLOW tasks require design proposal and approval before implementation.
-- RED decisions remain human-controlled.
-- BLACK conditions require stopping and reporting.
-- A PASS is not a security certification or production-readiness claim.
-- No persistent background activity may be claimed unless a running and observable automation exists.
+Follow the AI Collaboration Standard for autonomy zones and approval gates. A Coordinator agent cannot authorize protected actions. Protected actions require explicit approval from an authorized human, recorded in the relevant Issue/PR. This template grants no additional authority.
 
 ## E. Evidence matrix (when useful)
 
 | Requirement | Test/check | Evidence (SHA/run/command) | Risk/limitation | Status |
 |---|---|---|---|---|
-| | | | | OPEN / IN PROGRESS / BLOCKED / IN REVIEW / VERIFIED / DONE |
+| | | | | |
 
 Use only rows relevant to the task; do not duplicate established test reports.
 
