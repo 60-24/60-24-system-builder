@@ -19,8 +19,21 @@ def _safe_relative_path(value: str) -> PurePosixPath:
     path = PurePosixPath(value)
     if not path.parts or path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise ValueError(f"unsafe relative path: {value!r}")
-    if "\\" in value or ":" in path.parts[0]:
+    if "\\" in value:
         raise ValueError(f"unsafe relative path: {value!r}")
+
+    reserved_names = {"con", "prn", "aux", "nul", "conin$", "conout$"}
+    reserved_names.update(f"com{i}" for i in range(1, 10))
+    reserved_names.update(f"lpt{i}" for i in range(1, 10))
+    reserved_names.update(f"com{i}" for i in ("¹", "²", "³"))
+    reserved_names.update(f"lpt{i}" for i in ("¹", "²", "³"))
+    invalid_windows_chars = '<>:"|?*'
+    for part in path.parts:
+        if part.endswith((".", " ")) or any(char in part for char in invalid_windows_chars):
+            raise ValueError(f"non-portable output path: {value!r}")
+        device_name = part.split(".", 1)[0].rstrip(" .").casefold()
+        if device_name in reserved_names:
+            raise ValueError(f"reserved Windows device name: {value!r}")
     return path
 
 
@@ -55,9 +68,10 @@ def build_plan(intent: dict[str, Any]) -> list[dict[str, str]]:
             item["content"].encode("utf-8")
         except UnicodeEncodeError as exc:
             raise ValueError(f"file content must be valid UTF-8 text: {safe_path}") from exc
-        if safe_path in seen or safe_path == "manifest.json":
+        path_key = safe_path.casefold()
+        if path_key in seen or path_key == "manifest.json":
             raise ValueError(f"duplicate or reserved output path: {safe_path}")
-        seen.add(safe_path)
+        seen.add(path_key)
         plan.append({"path": safe_path, "content": item["content"]})
 
     # A planned file cannot also be a parent directory of another output.
