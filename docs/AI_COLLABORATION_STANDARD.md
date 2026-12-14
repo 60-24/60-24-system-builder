@@ -90,6 +90,7 @@ Stop and report evidence if: acceptance is unclear, baseline materially changes,
 Reusable lessons go into repository instructions/issues/docs—not chat-only memory. Do not automatically rewrite policy based on one anecdote; record evidence and propose revisions.
 
 ## 10. Standard workflow
-**ORIENT → UNDERSTAND → DECOMPOSE → ROUTE → INSPECT → PLAN → IMPLEMENT → TEST → REVIEW → PROVE → AUDIT → DECIDE → LEARN**
+The single canonical execution cycle is defined in [Agent Cycle](AGENT_CYCLE.md). Use that sequence; this Standard defines the governing controls and approval gates, not a second workflow.
 
-This is a quality-control cycle, not permission for unrestricted autonomy.
+The TEST, REVIEW and PROVE quality gates are applied within the Agent Cycle's execution, proof and audit steps. They do not create a parallel sequence.
+
