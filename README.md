@@ -2,6 +2,10 @@
 
 Minimal, deterministic project-generation foundation.
 
+## Start here
+- [Project knowledge](docs/knowledge/README.md) — project scope, lessons, ontology and work protocol.
+- [Contributor/AI instructions](AGENTS.md) — canonical repository entrypoint.
+
 ## Requirements
 - Python 3.11+
 - Runtime uses only the Python standard library.
